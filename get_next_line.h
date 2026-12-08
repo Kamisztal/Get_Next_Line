@@ -6,7 +6,7 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:05:01 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/08 14:11:23 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:28:43 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,13 @@
 #  define BUFFER_SIZE 42
 # endif
 
-char	*get_next_line(int n);
+//gnl
+char	*get_next_line(int fd);
+char	*ft_fill(int fd, char *stash);
+
+//utils
+char	*ft_strchr(const char *s, int c);
+char	*ft_strjoin(char *s1, char *s2);
+size_t	ft_strlen(const char *s);
 
 #endif

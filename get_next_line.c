@@ -6,13 +6,79 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:04:57 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/08 14:06:01 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:16:25 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*get_next_line(int n)
+char	*ft_getline(char *stash)
 {
+	int		i;
+	char	*line;
 
+	i = 0;
+	if (stash[i] == '\0')
+		return (NULL);
+	while(stash[i] != '\n' && stash[i] != '\0')
+		i++;
+	i++;
+	line = malloc(sizeof(char) * (i + 1));
+	if (!line)
+		return (NULL);
+	i = 0;
+	while (stash[i] != '\n' && stash[i] != '\0')
+	{
+		line[i] = stash[i];
+		i++;
+	}
+	if (stash[i] == '\n')
+	{
+		line[i] = stash[i];
+		i++;
+	}
+	line[i] = '\0';
+	return (line);
+}
+
+char	*ft_fill(int fd, char *stash)
+{
+	int		check;
+	char	*buffer;
+
+	check = 1;
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+	{
+		free(stash);
+		return(NULL);
+	}
+	while (!ft_strchr(stash, '\n') && check > 0)
+	{
+		check = read(fd, buffer, BUFFER_SIZE);
+		if (check < 0)
+		{
+			free(buffer);
+			free(stash);
+			return (NULL);
+		}
+		buffer[check] = '\0';
+		stash = ft_strjoin(stash, buffer);
+	}
+	free(buffer);
+	return (stash);
+}
+
+char	*get_next_line(int fd)
+{
+	static char	*stash;
+
+	if (stash == NULL)
+	{
+		stash = malloc(1);
+		if (stash == NULL)
+			return (NULL);
+		stash[0] = '\0';
+	}
+	stash = ft_fill(fd, stash);
 }
