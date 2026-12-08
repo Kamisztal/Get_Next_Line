@@ -6,7 +6,7 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:04:52 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/08 16:17:22 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:28:58 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,4 +62,61 @@ size_t	ft_strlen(const char *s)
 	while (s[i] != '\0')
 		i++;
 	return (i);
+}
+
+char	*ft_getline(char *stash)
+{
+	int		i;
+	char	*line;
+
+	i = 0;
+	if (stash[i] == '\0')
+		return (NULL);
+	while(stash[i] != '\n' && stash[i] != '\0')
+		i++;
+	i++;
+	line = malloc(sizeof(char) * (i + 1));
+	if (!line)
+		return (NULL);
+	i = 0;
+	while (stash[i] != '\n' && stash[i] != '\0')
+	{
+		line[i] = stash[i];
+		i++;
+	}
+	if (stash[i] == '\n')
+	{
+		line[i] = stash[i];
+		i++;
+	}
+	line[i] = '\0';
+	return (line);
+}
+
+char	*ft_fill(int fd, char *stash)
+{
+	int		check;
+	char	*buffer;
+
+	check = 1;
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+	{
+		free(stash);
+		return(NULL);
+	}
+	while (stash != NULL && !ft_strchr(stash, '\n') && check > 0)
+	{
+		check = read(fd, buffer, BUFFER_SIZE);
+		if (check < 0)
+		{
+			free(buffer);
+			free(stash);
+			return (NULL);
+		}
+		buffer[check] = '\0';
+		stash = ft_strjoin(stash, buffer);
+	}
+	free(buffer);
+	return (stash);
 }
