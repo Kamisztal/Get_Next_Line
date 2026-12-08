@@ -6,7 +6,7 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:04:52 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/08 14:56:34 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:11:08 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,8 @@ char	*ft_strjoin(char *s1, char *s2)
 		i++;
 	}
 	str[i] = '\0';
-	return (str);
 	free(s1);
+	return (str);
 }
 
 size_t	ft_strlen(const char *s)

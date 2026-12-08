@@ -6,7 +6,7 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:05:01 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/08 14:28:43 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:11:09 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@
 //gnl
 char	*get_next_line(int fd);
 char	*ft_fill(int fd, char *stash);
+char	*ft_stash_clear(char *stash);
+char	*ft_getline(char *stash);
 
 //utils
 char	*ft_strchr(const char *s, int c);
