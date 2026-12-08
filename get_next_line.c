@@ -6,7 +6,7 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:04:57 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/08 16:11:10 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:20:36 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ char	*ft_fill(int fd, char *stash)
 		free(stash);
 		return(NULL);
 	}
-	while (!ft_strchr(stash, '\n') && check > 0)
+	while (stash != NULL && !ft_strchr(stash, '\n') && check > 0)
 	{
 		check = read(fd, buffer, BUFFER_SIZE);
 		if (check < 0)

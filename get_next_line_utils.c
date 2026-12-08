@@ -6,7 +6,7 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:04:52 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/08 16:11:08 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:17:22 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,10 @@ char	*ft_strjoin(char *s1, char *s2)
 
 	str = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (str == NULL)
+	{
+		free(s1);
 		return (NULL);
+	}
 	i = 0;
 	while (s1[i] != '\0')
 	{
@@ -45,11 +48,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	}
 	j = 0;
 	while (s2[j] != '\0')
-	{
-		str[i] = s2[j];
-		j++;
-		i++;
-	}
+		str[i++] = s2[j++];
 	str[i] = '\0';
 	free(s1);
 	return (str);
