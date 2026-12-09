@@ -31,4 +31,4 @@ Why: it reads as little as possible (it stops at the first `\n`), works with any
 - youtube
 - Koor
 
-**Use of AI**: Claude was used as a tutor, explain new notions, translate that README from french to english.
+**Use of AI**: Claude was used for tutoring, helping me understand new notions, translating that README from french to english.
