@@ -6,7 +6,7 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:04:52 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/08 16:28:58 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:27:16 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,3 +120,33 @@ char	*ft_fill(int fd, char *stash)
 	free(buffer);
 	return (stash);
 }
+
+// #include <fcntl.h>
+// #include <stdio.h>
+// #include "get_next_line.h"
+
+// int	main(int argc, char **argv)
+// {
+// 	int		fd;
+// 	char	*line;
+
+// 	if (argc == 2)
+// 		fd = open(argv[1], O_RDONLY);
+// 	else
+// 		fd = 0;
+// 	if (fd < 0)
+// 	{
+// 		printf("Erreur\n");
+// 		return (1);
+// 	}
+// 	line = get_next_line(fd);
+// 	while (line != NULL)
+// 	{
+// 		printf("%s", line);
+// 		free(line);
+// 		line = get_next_line(fd);
+// 	}
+// 	if (fd != 0)
+// 		close(fd);
+// 	return (0);
+// }
