@@ -6,7 +6,7 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:04:52 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/09 12:27:16 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:47:51 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ char	*ft_getline(char *stash)
 	i = 0;
 	if (stash[i] == '\0')
 		return (NULL);
-	while(stash[i] != '\n' && stash[i] != '\0')
+	while (stash[i] != '\n' && stash[i] != '\0')
 		i++;
 	i++;
 	line = malloc(sizeof(char) * (i + 1));
@@ -103,7 +103,7 @@ char	*ft_fill(int fd, char *stash)
 	if (!buffer)
 	{
 		free(stash);
-		return(NULL);
+		return (NULL);
 	}
 	while (stash != NULL && !ft_strchr(stash, '\n') && check > 0)
 	{

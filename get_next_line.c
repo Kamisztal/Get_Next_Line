@@ -6,7 +6,7 @@
 /*   By: pmisztal <pmisztal@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:04:57 by pmisztal          #+#    #+#             */
-/*   Updated: 2026/12/08 16:38:37 by pmisztal         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:48:09 by pmisztal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,19 +22,15 @@ char	*ft_stash_clear(char *stash)
 	i = 0;
 	while (stash[i] != '\n' && stash[i] != '\0')
 		i++;
-	if (stash[i] == '\0' || stash[i + 1] == '\0')
-	{
-		free(stash);
-		return (NULL);
-	}
+	if (stash[i] == '\n')
+		i++;
 	new_stash = malloc((ft_strlen(stash) + 1) - i);
 	if (!new_stash)
 	{
 		free(stash);
 		return (NULL);
 	}
-	i++;
-	while(stash[i])
+	while (stash[i])
 		new_stash[j++] = stash[i++];
 	new_stash[j] = '\0';
 	free(stash);
@@ -51,20 +47,21 @@ char	*get_next_line(int fd)
 	if (stash == NULL)
 	{
 		stash = malloc(1);
-		if (stash == NULL)
-			return (NULL);
-		stash[0] = '\0';
+		if (stash != NULL)
+			stash[0] = '\0';
 	}
 	stash = ft_fill(fd, stash);
 	if (stash == NULL)
 		return (NULL);
 	line = ft_getline(stash);
-	if (line == NULL)
+	if (line != NULL)
+		stash = ft_stash_clear(stash);
+	if (line == NULL || stash == NULL)
 	{
+		free(line);
 		free(stash);
 		stash = NULL;
 		return (NULL);
 	}
-	stash = ft_stash_clear(stash);
 	return (line);
 }
